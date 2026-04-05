@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khoi Mai — CS Student & Aspiring AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F5F0EB;
+    --bg-card: #FFFFFF;
+    --text: #1A1A1A;
+    --text-muted: #6B6560;
+    --accent: #E8503A;
+    --accent-light: #FFF0ED;
+    --accent-dark: #C33D2A;
+    --border: #E0DAD4;
+    --shadow: 0 2px 20px rgba(0,0,0,0.06);
+    --shadow-hover: 0 8px 40px rgba(0,0,0,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(245, 240, 235, 0.85);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 32px; }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+  }
+
+  .hero-content {
+    max-width: 900px;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 28px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 .highlight {
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-desc {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 60px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(232, 80, 58, 0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* DECORATIVE SHAPES */
+  .hero-shapes {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 380px;
+    height: 380px;
+    opacity: 0.9;
+  }
+
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .shape-1 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, var(--accent-light), rgba(232, 80, 58, 0.15));
+    top: 20px;
+    right: 0;
+    animation-delay: 0s;
+  }
+
+  .shape-2 {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg, rgba(232, 80, 58, 0.2), rgba(232, 80, 58, 0.05));
+    bottom: 0;
+    left: 0;
+    animation-delay: -2s;
+  }
+
+  .shape-3 {
+    width: 100px;
+    height: 100px;
+    border: 3px solid var(--accent);
+    opacity: 0.3;
+    top: 0;
+    left: 80px;
+    animation-delay: -4s;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 60px;
+  }
+
+  .section-header {
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent);
+  }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .skill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 0;
+    background: var(--accent);
+    transition: height 0.3s ease;
+  }
+
+  .skill-card:hover::before { height: 100%; }
+
+  .skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .skill-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--accent-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+
+  .skill-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .skill-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* RESUME / EXPERIENCE */
+  .timeline {
+    max-width: 700px;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 36px;
+    padding-bottom: 48px;
+    border-left: 2px solid var(--border);
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+  }
+
+  .timeline-date {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .timeline-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+
+  .timeline-place {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  .timeline-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    max-width: 600px;
+    transition: all 0.3s ease;
+  }
+
+  .edu-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+  }
+
+  .edu-school {
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .edu-year {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--text);
+    color: #fff;
+    border-radius: 32px 32px 0 0;
+    margin-top: 40px;
+  }
+
+  #contact .section-label { color: var(--accent); }
+  #contact .section-title { color: #fff; }
+
+  .contact-desc {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 500px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    width: fit-content;
+  }
+
+  .contact-item:hover {
+    color: var(--accent);
+    transform: translateX(8px);
+  }
+
+  .contact-icon {
+    width: 48px;
+    height: 48px;
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+  }
+
+  .contact-item:hover .contact-icon {
+    border-color: var(--accent);
+    background: rgba(232, 80, 58, 0.1);
+  }
+
+  .footer {
+    text-align: center;
+    padding: 40px;
+    background: var(--text);
+    color: rgba(255,255,255,0.3);
+    font-size: 0.85rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    section, .hero { padding-left: 28px; padding-right: 28px; }
+    .hero-shapes { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero h1 { letter-spacing: -1px; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links a { font-size: 0.75rem; }
+    .nav-links { gap: 14px; }
+    .about-stats { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-cta { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">K<span>.</span>M</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Computer Science Student</div>
+    <h1>Hi, I'm <span class="highlight">Khoi Mai</span></h1>
+    <p class="hero-desc">CS student at the University of St. Thomas with a 4.0 GPA and hands-on experience building and deploying web apps. Comfortable with Python, JavaScript, and React — on a path toward AI engineering.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in Touch →</a>
+      <a href="#resume" class="btn btn-outline">View Resume</a>
+      <a href="Khoi_Mai_Resume.pdf" target="_blank" class="btn btn-outline">Download Resume ↓</a>
+    </div>
+  </div>
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-in">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">A bit about who I am</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>I've been into programming since high school, and it started with a love for problem solving — figuring out how things work and building something from nothing. That curiosity is what pushed me toward computer science at the University of St. Thomas, where I'm in the Aquinas Scholars Honors Program.</p>
+      <p>Now in college, I've gotten serious about web development. At the Tommie Buildfest Hackathon, I built NourishAI — a food budget web app for low-income families using React and external APIs — and deployed it live in under 24 hours. That experience solidified my love for building things people actually use.</p>
+      <p>Long term, I'm working toward AI engineering. I'm also fluent in English and Vietnamese, and when I'm not coding, I lead SAT prep tutoring where my students have averaged 100+ point improvements.</p>
+    </div>
+    <div class="about-stats fade-in">
+      <div class="stat-card">
+        <div class="stat-number">4.0</div>
+        <div class="stat-label">GPA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">AI</div>
+        <div class="stat-label">Future Focus</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">Web</div>
+        <div class="stat-label">Dev Interest</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">'29</div>
+        <div class="stat-label">Class Year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title">What I work with</h2>
+  </div>
+  <div class="skills-grid fade-in">
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <h3>Web & Frontend</h3>
+      <p>React, JavaScript, HTML/CSS, REST APIs, responsive UI/UX design. Built and deployed a live web app at a hackathon.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <h3>Languages</h3>
+      <p>Java, Python, JavaScript, C++, HTML/CSS, Bash — comfortable picking up new languages quickly.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠</div>
+      <h3>Tools & Systems</h3>
+      <p>Linux, Git, VS Code, Cursor, Cisco Networking Academy. Python scripting and CSV/data file handling.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <h3>AI & Problem Solving</h3>
+      <p>Working toward AI engineering. Strong foundation in algorithmic thinking and breaking down complex problems.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="section-header fade-in">
+    <div class="section-label">Resume</div>
+    <h2 class="section-title">Experience & Education</h2>
+    <a href="Khoi_Mai_Resume.pdf" target="_blank" class="btn btn-primary" style="margin-top: 20px;">Download Full Resume (PDF) ↓</a>
+  </div>
+
+  <div class="section-label fade-in" style="margin-bottom: 24px; margin-top: 40px;">Projects</div>
+  <div class="timeline fade-in">
+    <div class="timeline-item">
+      <div class="timeline-date">Feb 2026</div>
+      <div class="timeline-title">NourishAI — Food Budget Web App</div>
+      <div class="timeline-place">Tommie Buildfest Hackathon, University of St. Thomas</div>
+      <div class="timeline-desc">Built the full front end from scratch in under 24 hours using JavaScript, React, and external AI and grocery pricing APIs. Handled real-time data flow into a clean interface designed for low-income families and SNAP recipients. Live at khafood.lovable.app.</div>
+    </div>
+  </div>
+
+  <div class="section-label fade-in" style="margin-bottom: 24px; margin-top: 60px;">Experience</div>
+  <div class="timeline fade-in">
+    <div class="timeline-item">
+      <div class="timeline-date">Jan 2025 – Present</div>
+      <div class="timeline-title">Lead SAT Tutor</div>
+      <div class="timeline-place">THUGGYSATNESE</div>
+      <div class="timeline-desc">Track student performance data across sessions and adjust lesson plans based on patterns. Students averaged 100+ point score improvements. Communicate progress clearly to parents and students.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Sep 2025 – Present</div>
+      <div class="timeline-title">Dining Hall Staff</div>
+      <div class="timeline-place">The View — University of St. Thomas</div>
+      <div class="timeline-desc">Deliver front-line customer service in a high-volume campus environment. Communicate with a diverse team to maintain smooth operations and adapt to workflow changes during peak hours.</div>
+    </div>
+  </div>
+
+  <div class="section-label fade-in" style="margin-bottom: 24px; margin-top: 60px;">Education</div>
+  <div class="edu-card fade-in">
+    <div class="edu-degree">B.S. in Computer Science</div>
+    <div class="edu-school">University of St. Thomas — St. Paul, MN</div>
+    <div class="edu-year">Class of 2029 · GPA: 4.0 · Aquinas Scholars Honors Program</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's connect</h2>
+  </div>
+  <p class="contact-desc fade-in">Feel free to reach out — whether it's about a project, an opportunity, or just to say hello.</p>
+  <div class="contact-links fade-in">
+    <a href="mailto:mai06821@stthomas.edu" class="contact-item">
+      <div class="contact-icon">✉</div>
+      <span>mai06821@stthomas.edu</span>
+    </a>
+    <a href="https://www.linkedin.com/in/khoi-viet-minh-mai/" target="_blank" class="contact-item">
+      <div class="contact-icon">in</div>
+      <span>LinkedIn — Khoi Mai</span>
+    </a>
+  </div>
+</section>
+
+<div class="footer">© 2026 Khoi Mai. Built with care.</div>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
